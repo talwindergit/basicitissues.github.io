@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Create and Publish a GitHub Page: Step-by-Step Guide</title>
+<meta name="description" content="Learn how to create and publish a GitHub Pages site with this step-by-step guide. Includes screenshots, code snippets, SEO tips, and customization options.">
+<meta name="keywords" content="GitHub Pages tutorial, create GitHub Pages site, free website hosting, GitHub Pages guide, SEO for GitHub Pages">
+<meta name="author" content="Your Name">
+<meta property="og:title" content="How to Create and Publish a GitHub Page">
+<meta property="og:description" content="Step-by-step guide to create and publish GitHub Pages with SEO tips and customization.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yourusername.github.io/github-pages-step-by-step-guide">
+<meta property="og:image" content="https://yourusername.github.io/images/github-pages-guide.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Create and Publish a GitHub Page: Step-by-Step Guide",
+  "description": "Learn how to create and publish a GitHub Pages site with this step-by-step guide. Includes screenshots, code snippets, SEO tips, and customization options.",
+  "author": {
+    "@type": "Person",
+    "name": "Your Name"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Your Blog Name",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://yourblog.com/logo.png"
+    }
+  },
+  "datePublished": "2025-11-13"
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>How to Create and Publish a GitHub Page</h1>
+  <button class="toggle-btn" id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+</header>
+<main>
+  <div class="step">
+    <div class="step-icon">📂</div>
+    <div>
+      <h2>Step 1: Create a GitHub Repository</h2>
+      <p>Log in to GitHub, click <strong>New Repository</strong>, name it, and make it public.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-icon">📤</div>
+    <div>
+      <h2>Step 2: Add Your Website Files</h2>
+      <p>Upload your HTML/CSS files or use Git commands:</p>
+      <pre><code>git clone https://github.com/username/my-website.git
+cd my-website
+git add .
+git commit -m "Initial commit"
+git push origin main</code></pre>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-icon">⚙️</div>
+    <div>
+      <h2>Step 3: Enable GitHub Pages</h2>
+      <p>Go to <strong>Settings > Pages</strong>, select branch and folder, then save.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-icon">🌐</div>
+    <div>
+      <h2>Step 4: Access Your Website</h2>
+      <p>Your site will be live at: <code>https://username.github.io/my-website/</code></p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-icon">🎨</div>
+    <div>
+      <h2>Step 5: Customize Your Site</h2>
+      <p>Add a custom domain, apply themes, or integrate Jekyll for advanced features.</p>
+    </div>
+  </div>
+  <div class="comment-section">
+    <h3>Leave a Comment</h3>
+    <textarea class="comment-box" id="user-comment" placeholder="Write your comment..."></textarea>
+    <button class="comment-btn" onclick="addComment()">Post Comment</button>
+    <div class="comment-list" id="comment-list"></div>
+  </div>
+</main>
+<footer>
+  <p>Share this guide:</p>
+  <a href="https://facebook.com/sharer/sharer.php?u=https://yourbloglink.com" target="_blank">Facebook</a> |
+  <a href="https://twitter.com/intent/tweet?url=https://yourbloglink.com&text=Learn%20how%20to%20create%20GitHub%20Pages" target="_blank">Twitter</a> |
+  <a href="https://www.linkedin.com/shareArticle?mini=true&url=https://yourbloglink.com" target="_blank">LinkedIn</a>
+  <p>&copy; 2024 Your Blog Name</p>
+</footer>
+<script>
+const toggleBtn = document.getElementById('theme-toggle');
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme) {
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  if (currentTheme === 'dark') {
+    toggleBtn.textContent = '☀️ Light Mode';
+  }
+}
+toggleBtn.addEventListener('click', () => {
+  let theme = document.documentElement.getAttribute('data-theme');
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+    toggleBtn.textContent = '🌙 Dark Mode';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+    toggleBtn.textContent = '☀️ Light Mode';
+  }
+});
+
+async function addComment() {
+  const commentBox = document.getElementById('user-comment');
+  const commentText = commentBox.value.trim();
+  if (!commentText) return;
+
+  const commentList = document.getElementById('comment-list');
+  const commentDiv = document.createElement('div');
+  commentDiv.className = 'comment';
+  commentDiv.textContent = commentText;
+
+  const aiReply = document.createElement('div');
+  aiReply.className = 'ai-reply';
+  aiReply.textContent = 'AI is thinking...';
+  commentDiv.appendChild(aiReply);
+  commentList.appendChild(commentDiv);
+
+  const apiKey = 'YOUR_OPENAI_API_KEY'; // Replace with your key
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`
+    },
+    body: JSON.stringify({
+      model: 'gpt-4',
+      messages: [
+        { role: 'system', content: 'You are an assistant replying to blog comments about GitHub Pages.' },
+        { role: 'user', content: commentText }
+      ]
+    })
+  });
+
+  const data = await response.json();
+  aiReply.textContent = 'AI Reply: ' + data.choices[0].message.content;
+  commentBox.value = '';
+}
+</script>
+</body>
+</html>
